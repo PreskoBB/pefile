@@ -94,6 +94,7 @@ class TestLongNames:
         with pefile.PE(data=bytes(data)) as pe:
             assert pe.DIRECTORY_ENTRY_IMPORT[0].imports[0].name == name
             assert pe.DIRECTORY_ENTRY_EXPORT.symbols[0].name == name
+            # Both hashes use the first 512 bytes of a name, so imphash matches YARA
             hashed = name[:512].lower()
             assert pe.get_imphash() == md5(b"a." + hashed).hexdigest()
             assert pe.get_exphash() == md5(hashed).hexdigest()

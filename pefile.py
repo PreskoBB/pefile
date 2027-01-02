@@ -59,7 +59,7 @@ MAX_DLL_LENGTH = 0x200
 MAX_IMPORT_NAME_LENGTH = 0x1000
 MAX_SYMBOL_NAME_LENGTH = 0x1000
 
-# imphash and exphash cover as much of a name as YARA reads
+# Follow conventions for imphash and exphash, truncating to a maximum length
 MAX_HASH_NAME_LENGTH = 0x200
 
 # Limit maximum number of sections before processing of sections will stop
